@@ -167,23 +167,49 @@ button {
 } /* o traço continua visível mesmo com o mapa bem afastado */
 .bgl {
   opacity: 0.8;
-} /* logos: mais presentes que os desenhos */
-.bgl img {
-  display: block;
+}
+.bgl .logo {
+  width: 100%;
+  height: 100%;
+  --logo-alignment: center;
+}
+.slide-watermark {
+  position: absolute;
+  z-index: 1;
+  top: 24px;
+  right: 36px;
+  width: 220px;
+  pointer-events: none;
+}
+.slide-watermark .logo-group {
   width: 100%;
   height: auto;
+  aspect-ratio: 453 / 91;
+  margin: 0;
+  opacity: 0.68;
 }
-.bgl .lb {
+.welcome .slide-watermark::before {
+  position: absolute;
+  z-index: -1;
+  inset: -8px -12px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  content: "";
+}
+
+/* No desktop, o painel direito de Visão geral usa as cores invertidas. */
+:root[data-theme="dark"]:not([data-totem]) .overview .slide-watermark .logo-dark,
+:root[data-theme="light"]:not([data-totem]) .overview .slide-watermark .logo-light {
   display: none;
 }
-:root[data-theme="light"] .bgl {
-  opacity: 0.8;
-}
-:root[data-theme="light"] .bgl .lw {
-  display: none;
-}
-:root[data-theme="light"] .bgl .lb {
+:root[data-theme="dark"]:not([data-totem]) .overview .slide-watermark .logo-light,
+:root[data-theme="light"]:not([data-totem]) .overview .slide-watermark .logo-dark {
   display: block;
+}
+
+.stage[data-map] .slide-watermark,
+.stage[data-home] .bgl {
+  display: none;
 }
 
 /* ---------- elementos comuns ---------- */
@@ -194,31 +220,32 @@ button {
   background-position: center;
   background-color: var(--bg2);
 }
-.logo img {
-  display: block;
-  height: 100%;
-  width: auto;
-  max-width: 100%;
-  object-fit: contain;
-  object-position: left;
-}
-.logo .lb {
-  display: none;
-}
-:root[data-theme="light"] .logo .lw {
-  display: none;
-}
-:root[data-theme="light"] .logo .lb {
-  display: block;
-}
 .logo {
   display: inline-block;
-  height: 84px;
+  flex-shrink: 0;
+  width: 365px;
+  max-width: 100%;
+  height: 78px;
+}
+.logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: var(--logo-alignment, left center);
+}
+.logo .logo-light {
+  display: none;
+}
+:root[data-theme="light"] .logo .logo-dark {
+  display: none;
+}
+:root[data-theme="light"] .logo .logo-light {
+  display: block;
 }
 
 .display,
 .title,
-.group,
 .card strong,
 .col h3,
 .stats b,
@@ -332,14 +359,16 @@ button {
   border-top: 5px solid var(--c);
 }
 .card.company {
-  padding: 26px 30px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  justify-content: center;
+  gap: 14px;
+  padding: 28px 32px;
+  border-inline: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 .card.company .logo {
-  height: 54px;
-  margin-bottom: 10px;
+  height: 64px;
 }
 .card.service {
   display: flex;
@@ -371,7 +400,8 @@ button {
   line-height: 1.02;
 }
 .card.company span:not(.logo) {
-  font-size: 22px;
+  min-height: 2.5em;
+  font-size: 24px;
   color: var(--muted);
   line-height: 1.25;
 }
@@ -409,60 +439,51 @@ button {
   left: auto;
   width: 860px;
   background-position: 72% center;
-  clip-path: polygon(17% 0, 100% 0, 100% 100%, 0 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 17% 100%);
 }
 .wcopy {
   position: absolute;
   left: 120px;
-  top: 80px;
+  top: 205px;
   width: 900px;
 }
-.kicker {
-  font-size: 28px;
-  color: var(--muted);
-  margin-bottom: 14px;
+.logo-group {
+  display: block;
+  width: 640px;
+  height: 132px;
+  margin-bottom: 32px;
 }
 .welcome .display {
   font-size: 190px;
 }
-.group {
-  font-size: 72px;
-  margin-top: 12px;
-}
 .welcome .lead {
   font-size: 30px;
-  margin-top: 24px;
+  margin-top: 88px;
 }
-.cta {
-  margin-top: 32px;
-  font-size: 38px;
-  padding: 22px 64px;
-  background: var(--ink);
-  color: var(--bg);
-  border: 0;
+.welcome-start {
+  display: inline-block;
+  margin-top: 36px;
+  padding: 18px 48px;
+  border: 1px solid #2377c6;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #1164b3, #073b74);
+  color: #fff;
+  font-size: 32px;
+  font-weight: 500;
   cursor: pointer;
 }
-.plate {
-  position: absolute;
-  left: 120px;
-  right: 120px;
-  bottom: 160px;
-  display: flex;
-  gap: 90px;
-  align-items: center;
-  padding: 34px 60px;
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
-  backdrop-filter: blur(6px);
-  border-left: 6px solid var(--ink);
+.welcome-start:hover {
+  background: linear-gradient(135deg, #176ec2, #0a4686);
 }
-.plate .logo {
-  height: 96px;
-  cursor: pointer;
+.welcome-start:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 5px;
 }
 .hint {
   position: absolute;
   left: 120px;
   bottom: 100px;
+  width: 980px;
   font-size: 26px;
   color: var(--muted);
 }
@@ -475,7 +496,7 @@ button {
   width: 1000px;
   height: 1500px;
   background: var(--bg2);
-  transform: rotate(12deg);
+  transform: rotate(-12deg);
   border-left: 6px solid var(--line);
 }
 .about-copy {
@@ -759,9 +780,6 @@ button {
   flex-direction: column;
   gap: 48px;
 }
-.scol .logo {
-  height: 70px;
-}
 .qrs {
   display: flex;
   flex-wrap: wrap;
@@ -794,8 +812,6 @@ button {
   margin-top: 30px;
 }
 .flow .logo {
-  height: 46px;
-  width: 260px;
   margin-bottom: 12px;
 }
 .flow ol {
@@ -906,6 +922,9 @@ button {
   transform: translateX(-50%);
   width: max-content;
   max-width: calc(100vw - 24px);
+}
+.nav-sections {
+  display: contents;
 }
 .tools {
   right: 22px;

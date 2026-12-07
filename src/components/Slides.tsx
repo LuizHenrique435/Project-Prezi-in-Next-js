@@ -8,6 +8,7 @@ import {
   COMPANY,
   COMPANY_IDS,
   PARTNERS,
+  TOTEM,
   WELCOME_PHOTO,
   hd,
   type CompanyId,
@@ -42,32 +43,47 @@ function Qr({ url, size }: { url: string; size: number }) {
   );
 }
 
-// Mostra a versão branca no tema escuro e a preta no tema claro (troca feita no CSS).
-export function Logo({
-  c,
-  ...rest
-}: { c: CompanyId } & React.HTMLAttributes<HTMLSpanElement>) {
-  const t = useTranslations("companies");
-  const d = COMPANY[c];
+export function Logo({ c }: { c: CompanyId | "group" }) {
+  const t = useTranslations();
+  const group = c === "group";
+  const { logoDark, logoLight } = group
+    ? {
+        logoDark: "/logos/grupo-cor-escuro.png",
+        logoLight: "/logos/grupo-cor.png",
+      }
+    : COMPANY[c];
   return (
-    <span className="logo" {...rest}>
+    <span
+      className={group ? "logo logo-group" : "logo"}
+      role="img"
+      aria-label={group ? t("welcome.group") : t(`companies.${c}.name`)}
+    >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="lw" src={d.logoWhite} alt={t(`${c}.name`)} />
+      <img className="logo-dark" src={logoDark} alt="" />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="lb" src={d.logoBlack} alt="" />
+      <img className="logo-light" src={logoLight} alt="" />
     </span>
   );
 }
 
-/* Miniatura que aparece no slide do pai enquanto o filho está distante. Sem fotos: só texto, para ficar limpo. */
+function SlideWatermark() {
+  return (
+    <div className="slide-watermark" aria-hidden="true">
+      <Logo c="group" />
+    </div>
+  );
+}
+
+/* Miniatura que aparece no slide do pai enquanto o filho está distante. */
 export function CardFace({ node }: { node: NodeInfo }) {
   const t = useTranslations("companies");
   if (node.kind === "company") {
+    const company = node.company!;
     return (
       <>
-        <Logo c={node.company!} />
-        <strong>{t(`${node.company}.name`)}</strong>
-        <span>{t(`${node.company}.tagline`)}</span>
+        <Logo c={company} />
+        <strong>{t(`${company}.name`)}</strong>
+        <span>{t(`${company}.tagline`)}</span>
       </>
     );
   }
@@ -92,26 +108,26 @@ export function CardFace({ node }: { node: NodeInfo }) {
   );
 }
 
-function Welcome() {
+function Welcome({ onStart }: { onStart?: () => void }) {
   const t = useTranslations("welcome");
   return (
     <div className="slide welcome">
+      <SlideWatermark />
       <Photo srcs={[WELCOME_PHOTO]} className="wphoto" />
       <div className="wcopy">
-        <p className="kicker">{t("kicker")}</p>
+        <Logo c="group" />
         <h1 className="display">{t("title")}</h1>
-        <h2 className="group">{t("group")}</h2>
         <p className="lead">{t("text")}</p>
-        <button className="cta" data-fly="about">
-          {t("cta")}
+        <button
+          className="welcome-start"
+          type="button"
+          onPointerDown={(event) => event.stopPropagation()}
+          onClick={onStart}
+        >
+          {t("start")}
         </button>
       </div>
-      <div className="plate">
-        {COMPANY_IDS.map((c) => (
-          <Logo key={c} c={c} data-fly={c} />
-        ))}
-      </div>
-      <p className="hint">{t("hint")}</p>
+      <p className="hint">{t(TOTEM ? "totemHint" : "hint")}</p>
     </div>
   );
 }
@@ -121,6 +137,7 @@ function About() {
   const stats = t.raw("stats") as { value: string; label: string }[];
   return (
     <div className="slide about">
+      <SlideWatermark />
       <div className="stripe" />
       <div className="about-copy">
         <h2 className="title">{t("title")}</h2>
@@ -208,6 +225,7 @@ function What() {
   const d = useTranslations("detail");
   return (
     <div className="slide what">
+      <SlideWatermark />
       <h2 className="title">{t("title")}</h2>
       <p className="lead">{t("lead")}</p>
       <div className="band">
@@ -272,6 +290,7 @@ function Social() {
   const u = useTranslations("ui");
   return (
     <div className="slide social">
+      <SlideWatermark />
       <h2 className="title">{t("title")}</h2>
       <p className="lead">{t("lead")}</p>
       <div className="cols">
@@ -308,6 +327,7 @@ function Overview() {
   const x = useTranslations("closing");
   return (
     <div className="slide overview">
+      <SlideWatermark />
       <div className="flows">
         <h2 className="title">{t("title")}</h2>
         <p className="lead">{t("processes")}</p>
@@ -349,11 +369,11 @@ function Overview() {
   );
 }
 
-export function Slide({ id }: { id: string }) {
+export function Slide({ id, onStart }: { id: string; onStart?: () => void }) {
   const n = BY_ID[id];
   switch (n.kind) {
     case "home":
-      return <Welcome />;
+      return <Welcome onStart={onStart} />;
     case "about":
       return <About />;
     case "company":

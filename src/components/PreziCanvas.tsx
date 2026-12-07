@@ -31,6 +31,10 @@ type Vp = { w: number; h: number };
 const NAV_H = TOTEM ? 200 : 120; // altura reservada para a barra de navegação
 const MAX_K = 60; // as telas aninhadas ficam pequenas no mundo, então o zoom máximo é alto
 const IDLE_MS = 90_000; // volta ao início após 90 s sem toque
+const AUTO_ADVANCE_MS = 10_000;
+const AUTO_MAP_MS = 5_000;
+const DOUBLE_TAP_MS = 350;
+const TAP_RADIUS = 48;
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
@@ -63,13 +67,22 @@ function Canvas() {
   const lockRef = useRef(false);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const lastTouch = useRef(0); // preenchido no useEffect (Date.now() no render quebra o prerender do Next 16)
+  const restartAutoplay = useRef<() => void>(() => {});
+  const autoplayMap = useRef(false);
   const lastStep = useRef(0);
   const lastKey = useRef(0);
   const ptrs = useRef(new Map<number, { x: number; y: number }>());
   const g = useRef({ moved: 0, multi: false, dist: 0, mid: { x: 0, y: 0 } });
+  const tapStart = useRef(0);
+  const lastTap = useRef<{ at: number; x: number; y: number; dir: 1 | -1 } | null>(null);
 
   camRef.current = cam;
   curRef.current = current;
+
+  const recordActivity = useCallback(() => {
+    lastTouch.current = Date.now();
+    restartAutoplay.current();
+  }, []);
 
   useEffect(() => {
     const onResize = () =>
@@ -87,8 +100,10 @@ function Canvas() {
 
   // Voo estilo Prezi: se o destino é longe, afasta a câmera e depois aproxima.
   const flyTo = useCallback(
-    (id: string) => {
-      lastTouch.current = Date.now();
+    (id: string, fromAutoplay = false) => {
+      autoplayMap.current = id === "map" && fromAutoplay;
+      recordActivity();
+      lastTap.current = null;
       if (id !== "map") lastNode.current = id;
       timers.current.forEach(clearTimeout);
       timers.current = [];
@@ -98,6 +113,7 @@ function Canvas() {
         Math.hypot(to.x - from.x, to.y - from.y) * Math.min(from.k, to.k) >
         vp.w * 0.8;
       lockRef.current = true;
+      curRef.current = id;
       setCurrent(id);
       if (!far) {
         setDur(1100);
@@ -119,7 +135,7 @@ function Canvas() {
         setTimeout(() => (lockRef.current = false), 1700),
       );
     },
-    [vp],
+    [recordActivity, vp],
   );
   const flyRef = useRef(flyTo);
   flyRef.current = flyTo;
@@ -134,14 +150,71 @@ function Canvas() {
     flyRef.current(PATH[(next + PATH.length) % PATH.length]);
   }, []);
 
-  // Modo quiosque: volta ao início quando ninguém toca na tela.
+  // No fim do ciclo automático, mostra o mapa antes de voltar ao início.
   useEffect(() => {
-    const touch = () => (lastTouch.current = Date.now());
-    touch();
+    if (!TOTEM) return;
+
+    const pressed = new Set<number>();
+    let timer: ReturnType<typeof setTimeout>;
+    const advance = () => {
+      if (autoplayMap.current) {
+        flyRef.current("home");
+      } else if (curRef.current === "overview") {
+        flyRef.current("map", true);
+      } else {
+        step(1);
+      }
+    };
+    const restart = () => {
+      clearTimeout(timer);
+      if (!document.hidden && pressed.size === 0) {
+        timer = setTimeout(advance, autoplayMap.current ? AUTO_MAP_MS : AUTO_ADVANCE_MS);
+      }
+    };
+    const down = (event: globalThis.PointerEvent) => {
+      pressed.add(event.pointerId);
+      recordActivity();
+    };
+    const up = (event: globalThis.PointerEvent) => {
+      pressed.delete(event.pointerId);
+      recordActivity();
+    };
+    const onVisibilityOrBlur = () => {
+      pressed.clear();
+      lastTap.current = null;
+      recordActivity();
+    };
+
+    restartAutoplay.current = restart;
+    recordActivity();
+    window.addEventListener("pointerdown", down, true);
+    window.addEventListener("pointerup", up, true);
+    window.addEventListener("pointercancel", up, true);
+    window.addEventListener("wheel", recordActivity, true);
+    window.addEventListener("keydown", recordActivity, true);
+    window.addEventListener("blur", onVisibilityOrBlur);
+    document.addEventListener("visibilitychange", onVisibilityOrBlur);
+    return () => {
+      clearTimeout(timer);
+      restartAutoplay.current = () => {};
+      window.removeEventListener("pointerdown", down, true);
+      window.removeEventListener("pointerup", up, true);
+      window.removeEventListener("pointercancel", up, true);
+      window.removeEventListener("wheel", recordActivity, true);
+      window.removeEventListener("keydown", recordActivity, true);
+      window.removeEventListener("blur", onVisibilityOrBlur);
+      document.removeEventListener("visibilitychange", onVisibilityOrBlur);
+    };
+  }, [recordActivity, step]);
+
+  // No modo normal, volta ao início quando ninguém interage com a apresentação.
+  useEffect(() => {
+    if (TOTEM) return;
+    recordActivity();
     // Fase de captura: os botões da barra usam stopPropagation e, sem isso, o toque neles não contaria.
-    window.addEventListener("pointerdown", touch, true);
-    window.addEventListener("wheel", touch, true);
-    window.addEventListener("keydown", touch, true);
+    window.addEventListener("pointerdown", recordActivity, true);
+    window.addEventListener("wheel", recordActivity, true);
+    window.addEventListener("keydown", recordActivity, true);
     const t = setInterval(() => {
       const home = fit("home", vp);
       const c = camRef.current;
@@ -153,12 +226,12 @@ function Canvas() {
         flyRef.current("home");
     }, 5000);
     return () => {
-      window.removeEventListener("pointerdown", touch, true);
-      window.removeEventListener("wheel", touch, true);
-      window.removeEventListener("keydown", touch, true);
+      window.removeEventListener("pointerdown", recordActivity, true);
+      window.removeEventListener("wheel", recordActivity, true);
+      window.removeEventListener("keydown", recordActivity, true);
       clearInterval(t);
     };
-  }, [vp]);
+  }, [recordActivity, vp]);
 
   /* ---------- teclado: setas / PageUp / PageDown andam na sequência, Home e End vão às pontas ---------- */
   useEffect(() => {
@@ -213,9 +286,12 @@ function Canvas() {
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
     ptrs.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     setDur(0);
-    if (ptrs.current.size === 1)
+    if (ptrs.current.size === 1) {
       g.current = { ...g.current, moved: 0, multi: false };
+      tapStart.current = performance.now();
+    }
     if (ptrs.current.size === 2) {
+      lastTap.current = null;
       const [a, b] = [...ptrs.current.values()];
       g.current.multi = true;
       g.current.dist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
@@ -253,23 +329,60 @@ function Canvas() {
   const onUp = (e: PointerEvent, cancelled = false) => {
     if (!ptrs.current.has(e.pointerId)) return;
     ptrs.current.delete(e.pointerId);
-    if (ptrs.current.size > 0 || cancelled) return;
-    // Toque curto sem arrastar: procura um elemento com data-fly.
-    if (!g.current.multi && g.current.moved < 12) {
-      const el = document
-        .elementFromPoint(e.clientX, e.clientY)
-        ?.closest<HTMLElement>("[data-fly]");
-      if (el?.dataset.fly) flyTo(el.dataset.fly);
+    if (ptrs.current.size > 0 || cancelled || g.current.multi || g.current.moved >= 12) {
+      lastTap.current = null;
+      return;
     }
+
+    const target = document.elementFromPoint(e.clientX, e.clientY);
+    const link = target?.closest<HTMLElement>("[data-fly]");
+    if (link?.dataset.fly) {
+      flyTo(link.dataset.fly);
+      return;
+    }
+
+    const at = performance.now();
+    if (
+      !TOTEM || e.pointerType !== "touch" || lockRef.current ||
+      at - tapStart.current > DOUBLE_TAP_MS ||
+      target?.closest("button, a, input, select, textarea")
+    ) {
+      lastTap.current = null;
+      return;
+    }
+
+    const { clientX: x, clientY: y } = e;
+    const dir = x >= vp.w / 2 ? 1 : -1;
+    const previous = lastTap.current;
+    if (
+      previous?.dir === dir &&
+      at - previous.at <= DOUBLE_TAP_MS &&
+      Math.hypot(x - previous.x, y - previous.y) <= TAP_RADIUS
+    ) {
+      step(dir);
+      return;
+    }
+    lastTap.current = { at, x, y, dir };
   };
 
   /* ---------- render ---------- */
   // Troca de modo: grava a escolha e recarrega. No totem exige segurar o botão por 1,2 s (evita toque acidental do público).
   const holdRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const switchMode = () => {
+    const mode = TOTEM ? "normal" : "totem";
+    const url = new URL(location.href);
+    if (url.searchParams.has("modo")) {
+      url.searchParams.set("modo", mode);
+      location.replace(url);
+      return;
+    }
     try {
-      localStorage.setItem("mode", TOTEM ? "normal" : "totem");
-    } catch {}
+      localStorage.setItem("mode", mode);
+    } catch {
+      url.searchParams.set("modo", mode);
+      location.replace(url);
+      return;
+    }
     location.reload();
   };
   const modeLabel =
@@ -288,10 +401,13 @@ function Canvas() {
     <div
       ref={stage}
       className="stage"
+      data-home={current === "home" ? "" : undefined}
+      data-map={current === "map" ? "" : undefined}
       onPointerDown={onDown}
       onPointerMove={onMove}
       onPointerUp={onUp}
       onPointerCancel={(e) => onUp(e, true)}
+      onLostPointerCapture={(e) => onUp(e, true)}
       style={{
         backgroundSize: `${grid}px ${grid}px`,
         backgroundPosition: `${vp.w / 2 - cam.x * cam.k}px ${vp.h / 2 - cam.y * cam.k}px`,
@@ -308,7 +424,13 @@ function Canvas() {
       >
         <Decor />
         {["home", "about", "what", "social", "overview"].map((id) => (
-          <NodeView key={id} id={id} cam={cam} vp={vp} />
+          <NodeView
+            key={id}
+            id={id}
+            cam={cam}
+            vp={vp}
+            onStart={id === "home" ? () => flyTo("about") : undefined}
+          />
         ))}
       </div>
 
@@ -335,6 +457,7 @@ function Canvas() {
               : undefined
           }
           onPointerUp={() => clearTimeout(holdRef.current)}
+          onPointerCancel={() => clearTimeout(holdRef.current)}
           onPointerLeave={() => clearTimeout(holdRef.current)}
         >
           <svg viewBox="0 0 24 24" aria-hidden>
@@ -356,15 +479,17 @@ function Canvas() {
           ‹
         </button>
         <i className="sep" />
-        {SECTIONS.map((s) => (
-          <button
-            key={s}
-            className={active === s ? "on" : ""}
-            onClick={() => flyTo(s)}
-          >
-            {u(s)}
-          </button>
-        ))}
+        <div className="nav-sections">
+          {SECTIONS.map((s) => (
+            <button
+              key={s}
+              className={active === s ? "on" : ""}
+              onClick={() => flyTo(s)}
+            >
+              {u(s)}
+            </button>
+          ))}
+        </div>
         <i className="sep" />
         <button
           className={current === "map" ? "on" : ""}
@@ -387,7 +512,17 @@ function Canvas() {
 
 /* Cada tela é um slide 1920x1080. Telas filhas ficam dentro do slide do pai, reduzidas,
    e aparecem (fade) quando a câmera se aproxima delas. */
-function NodeView({ id, cam, vp }: { id: string; cam: Cam; vp: Vp }) {
+function NodeView({
+  id,
+  cam,
+  vp,
+  onStart,
+}: {
+  id: string;
+  cam: Cam;
+  vp: Vp;
+  onStart?: () => void;
+}) {
   const n = BY_ID[id];
   const r = RECT[id];
   const kids = CHILDREN[id] ?? [];
@@ -419,7 +554,7 @@ function NodeView({ id, cam, vp }: { id: string; cam: Cam; vp: Vp }) {
         className="inner"
         style={{ transform: `scale(${root ? 1 : box!.w / SLIDE.w})` }}
       >
-        <Slide id={id} />
+        <Slide id={id} onStart={onStart} />
         {kids.map((k) => (
           <div
             key={"card-" + k.id}

@@ -15,12 +15,12 @@
     "modules": "Tap a module to see the details"
   },
   "welcome": {
-    "kicker": "Welcome",
     "title": "Welcome",
+    "start": "Start",
     "group": "Tool Services Group",
-    "text": "Machining tools, tool management and industrial software, brought together in three companies. Tap one of them or Start to get to know the group.",
-    "cta": "Start",
-    "hint": "Drag to explore, pinch to zoom or scroll the mouse wheel to move on."
+    "text": "Machining tools, tool management and industrial software, brought together in three companies.",
+    "hint": "Drag to explore, pinch to zoom or scroll the mouse wheel to move on.",
+    "totemHint": "Double-tap the right side to go forward or the left side to go back."
   },
   "about": {
     "title": "About us",

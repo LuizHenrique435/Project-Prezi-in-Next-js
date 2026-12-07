@@ -7,7 +7,7 @@ Apresentação interativa do **Grupo Tool Services** (M3 Code, TSM Tools e Tool 
 - **Canvas com zoom e voo de câmera:** cada tela é um slide 1920x1080; telas filhas ficam dentro do slide do pai e aparecem quando a câmera se aproxima.
 - **Sequência única de navegação:** setas do teclado, roda do mouse e botões ‹ › percorrem todas as telas na mesma ordem. Ao clicar em algo específico, o próximo passo continua a partir dali.
 - **Tema claro e escuro** e **idioma PT-BR / EN**, com transição animada. A escolha fica salva no navegador.
-- **Modo quiosque:** após 90 segundos sem toque, volta sozinho para o início.
+- **Modo totem:** avança a cada 10 segundos. Depois de Visão geral, exibe o Mapa por 5 segundos e volta ao Início. A interação manual reinicia o intervalo.
 - **Tela "Mapa":** visão geral de todas as telas, com os logos das empresas ao fundo.
 - **O que fazemos:** cada empresa tem uma tela com seus serviços e a lista de clientes e parceiros.
 - **QR Codes** para os sites e redes sociais de cada empresa.
@@ -37,6 +37,10 @@ npm run build
 npm run start
 ```
 
+## Como instalar no totem
+
+Depois de publicar, abra o endereço HTTPS da apresentação no Chrome do totem. No menu do navegador, escolha **Instalar app** e abra a apresentação pelo ícone instalado. O manifesto solicita tela cheia e inicia a apresentação em `/?modo=totem`.
+
 ## Como navegar
 
 | Ação                                    | Resultado                                              |
@@ -49,6 +53,7 @@ npm run start
 | Botões ‹ › da barra                     | Anterior / próxima (voltam ao início ao passar do fim) |
 | Botões da barra (Início, Quem somos...) | Vai direto à seção                                     |
 | Toque ou clique em um card              | Entra naquela tela                                     |
+| Dois toques no lado direito ou esquerdo (totem) | Avança ou volta uma tela                        |
 | Arrastar                                | Move a câmera                                          |
 
 Ordem da sequência: Início → Quem somos → (cada empresa e seus 4 módulos) → O que fazemos → (detalhe de cada empresa) → Redes sociais → Visão geral.
@@ -61,10 +66,11 @@ messages/
   extra.pt-BR.json, extra.en.json   textos das telas "O que fazemos" e do fechamento
 public/
   img/                          fotos das telas
-  logos/                        logos (versão branca e preta de cada empresa)
+  logos/                        logos coloridos do grupo e das empresas para os dois temas
 src/
   app/
     layout.tsx                  fontes e estrutura da página
+    manifest.ts                instalação e abertura do aplicativo no totem
     page.tsx                    renderiza o canvas
     globals.css                 todo o visual (temas, slides, barra)
   components/
@@ -100,8 +106,8 @@ Arquivos esperados em `public/img`:
 
 ## Ajustes úteis
 
-- Tempo do modo quiosque: constante `IDLE_MS` em `PreziCanvas.tsx`.
-- Posição dos logos no Mapa: lista `BG_LOGOS` em `PreziCanvas.tsx`.
+- Intervalo de avanço do totem: constante `AUTO_ADVANCE_MS` em `PreziCanvas.tsx`.
+- Posição dos logos no Mapa: lista `DECOR` em `src/data/decor.ts`.
 - Desenhos do fundo: componente `Doodles` em `PreziCanvas.tsx`; cor na variável `--doodle` do CSS.
 
 ## Observações
