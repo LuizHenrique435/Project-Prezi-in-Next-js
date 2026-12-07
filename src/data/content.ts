@@ -11,8 +11,8 @@ export const COMPANY: Record<
     site: string;
     siteLabel: string;
     hero: string;
-    logoWhite: string;
-    logoBlack: string;
+    logoDark: string;
+    logoLight: string;
     modules: { id: string; img: string }[];
     socials: { label: string; url: string }[];
   }
@@ -22,8 +22,8 @@ export const COMPANY: Record<
     site: "https://www.m3code.com.br",
     siteLabel: "m3code.com.br",
     hero: "/img/m3-computer.png",
-    logoWhite: "/logos/m3code.png",
-    logoBlack: "/logos/m3code-black.png",
+    logoDark: "/logos/m3code-cor-escuro.png",
+    logoLight: "/logos/m3code-cor.png",
     modules: [
       { id: "sob_demanda", img: "/img/m3-people2.png" },
       { id: "industria", img: "/img/m3-ind40.jpg" },
@@ -41,8 +41,8 @@ export const COMPANY: Record<
     site: "https://www.tsmtools.com.br",
     siteLabel: "tsmtools.com.br",
     hero: "/img/tsm-about.jpg",
-    logoWhite: "/logos/tsmtools.png",
-    logoBlack: "/logos/tsmtools-black.png",
+    logoDark: "/logos/tsm-tools-dark.svg",
+    logoLight: "/logos/tsm-tools.svg",
     modules: [
       { id: "desenvolvimento", img: "/img/tsm-ind2.jpg" },
       { id: "fabricacao", img: "/img/tsm-ind3.jpg" },
@@ -56,8 +56,8 @@ export const COMPANY: Record<
     site: "https://toolservices.com.br",
     siteLabel: "toolservices.com.br",
     hero: "/img/ts-hero.jpg",
-    logoWhite: "/logos/toolservices.png",
-    logoBlack: "/logos/toolservices-black.png",
+    logoDark: "/logos/tool-services-dark.svg",
+    logoLight: "/logos/tool-services.svg",
     modules: [
       { id: "logistica", img: "/img/ts-sol1.jpg" },
       { id: "presetting", img: "/img/ts-sol2.jpg" },
@@ -144,9 +144,14 @@ export type NodeInfo = {
 // Também dá para forçar pela URL: /?modo=totem ou /?modo=normal. Sem escolha salva, vale a orientação da janela.
 function readTotem(): boolean {
   if (typeof window === "undefined") return false; // renderização no servidor: o canvas só aparece depois de montar
+  const mode = new URLSearchParams(location.search).get("modo");
+  if (mode === "totem" || mode === "normal") {
+    try {
+      localStorage.setItem("mode", mode);
+    } catch {}
+    return mode === "totem";
+  }
   try {
-    const q = new URLSearchParams(location.search).get("modo");
-    if (q === "totem" || q === "normal") localStorage.setItem("mode", q);
     const saved = localStorage.getItem("mode");
     if (saved === "totem" || saved === "normal") return saved === "totem";
   } catch {}

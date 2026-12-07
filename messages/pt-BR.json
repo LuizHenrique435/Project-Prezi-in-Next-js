@@ -6,12 +6,12 @@
     "modules": "Toque em um módulo para ver os detalhes"
   },
   "welcome": {
-    "kicker": "Seja bem-vindo",
     "title": "Bem-vindo",
+    "start": "Começar",
     "group": "Grupo Tool Services",
-    "text": "Ferramentas de usinagem, gestão de ferramentas e software industrial, reunidos em três empresas. Toque em uma delas ou em Começar para conhecer o grupo.",
-    "cta": "Começar",
-    "hint": "Arraste para explorar, use dois dedos para aproximar ou role o mouse para avançar."
+    "text": "Ferramentas de usinagem, gestão de ferramentas e software industrial, reunidos em três empresas.",
+    "hint": "Arraste para explorar, use dois dedos para aproximar ou role o mouse para avançar.",
+    "totemHint": "Toque duas vezes à direita para avançar ou à esquerda para voltar."
   },
   "about": {
     "title": "Quem somos",

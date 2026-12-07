@@ -1,5 +1,5 @@
 /* Modo totem de chão: tela em pé 1080x1920.
-   Só vale quando NEXT_PUBLIC_TOTEM=1 (o layout.tsx coloca data-totem no <html>). */
+   O PreziCanvas marca data-totem no <html> quando o modo está ativo. */
 
 html[data-totem] .inner,
 html[data-totem] .slide {
@@ -22,45 +22,38 @@ html[data-totem] .wphoto {
 }
 html[data-totem] .wcopy {
   left: 70px;
-  top: 800px;
+  top: 910px;
   width: 940px;
 }
 html[data-totem] .welcome .display {
   font-size: 130px;
 }
-html[data-totem] .group {
-  font-size: 54px;
+html[data-totem] .wcopy .logo-group {
+  width: 720px;
+  height: 148px;
 }
 html[data-totem] .welcome .lead {
-  font-size: 28px;
-}
-html[data-totem] .cta {
   font-size: 34px;
-  padding: 22px 56px;
+  margin-top: 116px;
 }
-html[data-totem] .plate {
-  left: 70px;
-  right: 70px;
-  bottom: 170px;
-  gap: 40px;
-  padding: 28px 36px;
-  justify-content: space-between;
-}
-html[data-totem] .plate .logo {
-  height: 70px;
+html[data-totem] .welcome-start {
+  padding: 24px 58px;
+  font-size: 38px;
 }
 html[data-totem] .hint {
   left: 70px;
   bottom: 100px;
+  width: 940px;
 }
 
 /* ---------- quem somos ---------- */
-html[data-totem] .stripe {
-  top: auto;
-  bottom: -500px;
-  right: -300px;
-  width: 1000px;
-  height: 1000px;
+html[data-totem] .about .stripe {
+  inset: 0;
+  width: auto;
+  height: auto;
+  border: 0;
+  transform: none;
+  clip-path: polygon(48% 0, 100% 0, 100% 100%, 72% 100%);
 }
 html[data-totem] .about-copy {
   left: 70px;
@@ -94,16 +87,18 @@ html[data-totem] .about .pick {
 
 /* ---------- cards (miniaturas das telas filhas) ---------- */
 html[data-totem] .card.company {
-  padding: 22px;
+  gap: 24px;
+  padding: 30px;
 }
 html[data-totem] .card.company .logo {
-  height: 46px;
+  height: 74px;
 }
 html[data-totem] .card.company strong {
-  font-size: 40px;
+  font-size: 44px;
 }
 html[data-totem] .card.company span:not(.logo) {
-  font-size: 21px;
+  min-height: 3.75em;
+  font-size: 24px;
 }
 html[data-totem] .card.service {
   flex-direction: column;
@@ -255,9 +250,6 @@ html[data-totem] .scol {
   padding: 30px 40px;
   gap: 26px;
 }
-html[data-totem] .scol .logo {
-  height: 60px;
-}
 
 /* ---------- visão geral ---------- */
 html[data-totem] .flows {
@@ -274,9 +266,6 @@ html[data-totem] .overview .lead {
 }
 html[data-totem] .flow {
   margin-top: 22px;
-}
-html[data-totem] .flow .logo {
-  height: 40px;
 }
 html[data-totem] .flow ol {
   display: grid;
@@ -327,13 +316,28 @@ html[data-totem] .quote cite {
 html[data-totem] .nav {
   bottom: 70px;
 }
+html[data-totem] .nav-sections {
+  display: flex;
+  gap: 2px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  touch-action: pan-x;
+}
 html[data-totem] .nav button {
   height: 56px;
-  min-width: 56px;
-  padding: 0 14px;
-  font-size: 17px;
+  min-width: 44px;
+  padding: 0 clamp(6px, 2.6vw - 11px, 12px);
+  font-family: var(--font-display), sans-serif;
+  font-weight: 500;
+  font-size: clamp(16px, 2.6vw, 18px);
+}
+html[data-totem] .nav .sep {
+  margin: 0 2px;
 }
 html[data-totem] .nav .arrow {
+  width: 48px;
+  font-family: inherit;
   font-size: 32px;
   padding: 0;
 }
