@@ -24,7 +24,8 @@
   },
   "about": {
     "title": "About us",
-    "lead": "We make and recondition machining tools, manage those tools inside the customer's plant and build the software that keeps the process under control. Each company solves one part, and together they cover the whole path.",
+    "headline": "Three companies. One integrated approach to industrial productivity.",
+    "lead": "We combine tool engineering, process management and digital intelligence to reduce costs, improve productivity and help manufacturers compete.",
     "sectors": "We serve the automotive, aerospace, oil & gas and other demanding sectors.",
     "pick": "Tap a company to learn more",
     "stats": [
@@ -43,11 +44,11 @@
   "companies": {
     "m3code": {
       "name": "M3 Code",
-      "tagline": "Smart Systems",
-      "intro": "Builds custom systems for industry of any size. It removes manual, repetitive tasks to give management more control and accuracy.",
-      "highlight": "Our mission: deliver innovative, functional solutions that improve our customers' productivity.",
-      "role": "Software",
-      "roleText": "Builds custom systems for production management, invoices and the modernization of legacy systems.",
+      "tagline": "Your operations generate data. We turn it into intelligence.",
+      "cardLabel": "Software and Artificial Intelligence",
+      "intro": "M3 Code’s AI-powered ERP connects people, processes, and information so teams can make faster, better-informed decisions.",
+      "role": "Software and Artificial Intelligence",
+      "roleText": "Develops industrial management systems and AI-powered ERP software.",
       "modules": {
         "sob_demanda": {
           "title": "On-demand software",
@@ -89,10 +90,10 @@
     },
     "tsmtools": {
       "name": "TSM Tools",
-      "tagline": "Technology and Smart Manufacturing",
-      "intro": "Born from more than 25 years in the machining tools market. It serves the automotive, aerospace, oil & gas and other sectors.",
-      "highlight": "ISO 9001 certified, with inspection of every tool and continuous process improvement.",
-      "role": "Parts and tools",
+      "tagline": "Engineering, precision, and performance in every tool.",
+      "cardLabel": "Manufacturing and Reconditioning",
+      "intro": "We develop cutting tools that help manufacturers achieve the precision and performance each machining operation demands.",
+      "role": "Manufacturing and Reconditioning",
       "roleText": "Designs, makes and reconditions machining tools such as drills, milling cutters, reamers and countersinks.",
       "modules": {
         "desenvolvimento": {
@@ -135,9 +136,9 @@
     },
     "toolservices": {
       "name": "Tool Services",
-      "tagline": "Tool management and reconditioning",
-      "intro": "Analyzes, guides and optimizes processes to lower the cost of the final product. It controls tool life and reduces set-up time.",
-      "highlight": "According to the company: 30% lower consumption, 60% faster tool location and picking, and 90% less damage.",
+      "tagline": "From tool management to a more profitable operation.",
+      "cardLabel": "Tool Management",
+      "intro": "We help manufacturers manage their tools to cut costs, improve productivity, and make operations more predictable.",
       "role": "Management",
       "roleText": "Controls the tool cycle inside the customer's plant, from purchase to disposal, to extend tool life and cut costs.",
       "modules": {
@@ -190,19 +191,26 @@
       "toolservices": ["Analyze", "Guide", "Optimize"],
       "m3code": ["Assessment", "Strategy", "Development", "Follow-up"]
     },
-    "thanks": "Thank you for visiting",
+    "summary": {
+      "title": "Three companies. Three areas of expertise. One goal.",
+      "toolservices": {"action": "Manage", "text": "Optimize processes and resources."},
+      "tsmtools": {"action": "Manufacture", "text": "Improve machining performance."},
+      "m3code": {"action": "Digitize", "text": "Turn data into decisions."},
+      "goal": "Help your business compete."
+    },
+    "thanks": "Thank you for watching our presentation.",
     "thanksText": "It was a pleasure to host you. If you want to talk about tools, management or software, get in touch.",
     "phone": "Phone",
     "address": "Address"
   },
   "closing": {
-    "communion": "More than suppliers, we want to be part of your story. Every sharpened tool, every system delivered and every process improved starts with an honest conversation with the people who keep industry moving. Thank you for walking with us.",
-    "quote": "For the things we have to learn before we can do them, we learn by doing them.",
-    "author": "Aristotle",
-    "quote2": "Nothing is permanent except change.",
-    "author2": "Heraclitus",
-    "quote3": "We are what we repeatedly do; excellence, then, is not an act, but a habit.",
-    "author3": "Will Durant, on Aristotle"
+    "strengths": "Our strengths complement one another.",
+    "results": "Together, we deliver stronger results.",
+    "lines": [
+      "Tool management improves operational efficiency.",
+      "Tool engineering improves machining performance.",
+      "Digital intelligence turns data into decisions."
+    ]
   },
   "detail": {
     "bandTitle": "Companies that trust the group",
@@ -211,13 +219,13 @@
     "partnersTitle": "Clients and partners",
     "more": "and many more",
     "m3code": {
-      "lead": "Custom systems for industry: we automate repetitive tasks and give control and traceability to the whole operation."
+      "headline": "More than an ERP. Intelligence for industrial management.", "lead": "We develop digital solutions, industrial management systems and AI-powered ERP software. By connecting processes, people and information, we give teams greater control and help them make faster, better-informed decisions."
     },
     "tsmtools": {
-      "lead": "We design, manufacture and recondition machining tools, with over 25 years of experience in the market."
+      "headline": "Tool engineering. Precision that drives productivity.", "lead": "We develop, manufacture and recondition high-performance cutting tools. We combine CNC technology, application engineering and precision measurement for the most demanding machining processes."
     },
     "toolservices": {
-      "lead": "We manage the tool life cycle, from purchase order to disposal, to cut costs and extend tool life."
+      "headline": "We turn tool management into financial results.", "lead": "Integrated in-plant tool management, logistics, presetting and application engineering, focused on reducing cost per part, improving operational efficiency and keeping production running."
     }
   }
 }
