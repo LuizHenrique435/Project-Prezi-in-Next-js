@@ -305,6 +305,7 @@ function Social() {
             <div
               key={id}
               className="scol"
+              data-company={id}
               style={{ ["--c" as string]: COMPANY[id].color }}
             >
               <Logo c={id} />

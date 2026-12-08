@@ -96,7 +96,7 @@ Arquivos esperados em `public/img`:
 | Recepção      | `welcome.jpg`                                                                         |
 | M3 Code       | `m3-computer.png`, `m3-people2.png`, `m3-ind40.jpg`, `m3-people.png`, `m3-legacy.jpg` |
 | TSM Tools | `tsm-equipe-industrial.webp`, `tsm-projeto-ferramentas.webp`, `tsm-fabricacao-ferramentas.webp`, `tsm-recondicionamento-ferramentas.webp`, `tsm-engenharia-aplicacao.webp` |
-| Tool Services | `ts-slide2.jpg` (capa), `ts-slide1.jpg`, `ts-ferramentas-na-maquina.webp`, `tsm-recondicionamento-ferramentas.webp`, `ts-slide3.jpg` |
+| Tool Services | `ts-slide2.jpg` (capa), `ts-slide1.jpg`, `ts-ferramentas-na-maquina.webp`, `ts-reafiacao.webp`, `ts-slide3.jpg` |
 
 **Redes sociais:** preencha `socials` de cada empresa em `content.ts` (TSM Tools e Tool Services ainda estão vazios).
 

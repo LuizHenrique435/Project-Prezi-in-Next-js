@@ -46,10 +46,17 @@ export const COMPANY: Record<
     modules: [
       { id: "desenvolvimento", img: "/img/tsm-projeto-ferramentas.webp" },
       { id: "fabricacao", img: "/img/tsm-fabricacao-ferramentas.webp" },
-      { id: "recondicionamento", img: "/img/tsm-recondicionamento-ferramentas.webp" },
+      {
+        id: "recondicionamento",
+        img: "/img/tsm-recondicionamento-ferramentas.webp",
+      },
       { id: "engenharia", img: "/img/tsm-engenharia-aplicacao.webp" },
     ],
-    socials: [], // TODO: { label: 'Instagram', url: '...' }
+    socials: [
+      { label: "Instagram", url: "https://www.instagram.com/tsm.tools/" },
+      { label: "LinkedIn", url: "https://www.linkedin.com/company/tsm-tools/" },
+      { label: "Google Maps", url: "google.com/maps/search/-23.251496,+-45.933245?entry=tts&g_ep=EgoyMDI2MTExMC4wIPu8ASoASAFQAw%3D%3D&skid=2668cd82-adea-4e76-9c73-1803a31f6635" },
+    ],
   },
   toolservices: {
     color: "#5fb97a",
@@ -61,14 +68,20 @@ export const COMPANY: Record<
     modules: [
       { id: "logistica", img: "/img/ts-slide1.jpg" },
       { id: "presetting", img: "/img/ts-ferramentas-na-maquina.webp" },
-      { id: "recondicionamento", img: "/img/tsm-recondicionamento-ferramentas.webp" },
+      { id: "recondicionamento", img: "/img/ts-reafiacao.webp" },
       { id: "suporte", img: "/img/ts-slide3.jpg" },
     ],
     socials: [
-  { label: "Instagram", url: "https://www.instagram.com/toolservices/" },
-  { label: "LinkedIn", url: "https://www.linkedin.com/company/tool-services-ferramentas/" },
-  { label: "Facebook", url: "https://www.facebook.com/profile.php?id=61578150215695" },
-],
+      { label: "Instagram", url: "https://www.instagram.com/toolservices/" },
+      {
+        label: "LinkedIn",
+        url: "https://www.linkedin.com/company/tool-services-ferramentas/",
+      },
+      {
+        label: "Facebook",
+        url: "https://www.facebook.com/profile.php?id=61578150215695",
+      },
+    ],
   },
 };
 
