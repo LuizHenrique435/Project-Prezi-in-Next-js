@@ -113,7 +113,7 @@ export const PARTNERS: Record<CompanyId, string[]> = {
     "General Motors",
     "Andri Tools",
   ],
-  toolservices: ["Cummins", "Sandvik Coromant", "T-nax"],
+  toolservices: ["Cummins", "Sandvik Coromant", "Suspensys", "Mercedes-Benz"],
 };
 // Faixa da tela "O que fazemos": 13 nomes da lista da TSM Tools (mesmo resultado da sua versão de teste).
 // Para mostrar todos os parceiros de todas as empresas, troque por:
