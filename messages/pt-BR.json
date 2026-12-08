@@ -15,7 +15,8 @@
   },
   "about": {
     "title": "Quem somos",
-    "lead": "Fabricamos e recondicionamos ferramentas de usinagem, gerenciamos essas ferramentas dentro da fábrica do cliente e criamos o software que dá controle ao processo. Cada empresa resolve uma parte, e juntas cobrem o caminho todo.",
+    "headline": "Três empresas. Uma visão integrada de produtividade industrial.",
+    "lead": "Integramos engenharia de ferramentas, gerenciamento de processos e inteligência digital para reduzir custos, aumentar a produtividade e elevar a competitividade da indústria.",
     "sectors": "Atendemos os setores automobilístico, aeroespacial, oil & gas e outros segmentos exigentes.",
     "pick": "Toque em uma empresa para conhecer",
     "stats": [
@@ -28,11 +29,11 @@
   "companies": {
     "m3code": {
       "name": "M3 Code",
-      "tagline": "Smart Systems",
-      "intro": "Desenvolve sistemas sob medida para a indústria, de qualquer porte. Elimina tarefas manuais e repetitivas para dar mais controle e precisão à gestão.",
-      "highlight": "Nossa missão: apresentar soluções inovadoras e funcionais que melhorem a produtividade dos clientes.",
-      "role": "Software",
-      "roleText": "Cria sistemas sob medida para gestão da produção, notas fiscais e modernização de sistemas legados.",
+      "tagline": "Sua indústria gera dados. Nós os transformamos em inteligência.",
+      "cardLabel": "Softwares e Inteligência Artificial",
+      "intro": "O ERP com inteligência artificial da M3 Code conecta pessoas, processos e informações para que as equipes tomem decisões com mais controle e agilidade.",
+      "role": "Softwares e Inteligência Artificial",
+      "roleText": "Desenvolve sistemas de gestão industrial e ERP com inteligência artificial.",
       "modules": {
         "sob_demanda": {
           "title": "Software sob demanda",
@@ -58,10 +59,10 @@
     },
     "tsmtools": {
       "name": "TSM Tools",
-      "tagline": "Technology and Smart Manufacturing",
-      "intro": "Nasceu de mais de 25 anos no mercado de ferramentas para usinagem. Atende os setores automobilístico, aeroespacial, oil & gas e outros.",
-      "highlight": "Certificada ISO 9001, com inspeção de cada ferramenta e melhoria contínua dos processos.",
-      "role": "Peças e ferramentas",
+      "tagline": "Engenharia, precisão e performance em cada ferramenta.",
+      "cardLabel": "Fabricação e Recondicionamento",
+      "intro": "Desenvolvemos ferramentas de corte para que a indústria consiga manter a precisão e o desempenho que cada operação de usinagem exige.",
+      "role": "Fabricação e Recondicionamento",
       "roleText": "Projeta, fabrica e recondiciona ferramentas de usinagem, como brocas, fresas, alargadores e escareadores.",
       "modules": {
         "desenvolvimento": {
@@ -88,9 +89,9 @@
     },
     "toolservices": {
       "name": "Tool Services",
-      "tagline": "Gerenciamento e recondicionamento de ferramentas",
-      "intro": "Analisa, orienta e otimiza processos para reduzir o custo do produto final. Controla a vida útil das ferramentas e reduz o tempo de set-up.",
-      "highlight": "Segundo a empresa: 30% menos consumo, 60% mais agilidade na localização e separação de ferramentas e 90% menos danos.",
+      "tagline": "Da gestão de ferramentas à rentabilidade da operação.",
+      "cardLabel": "Gerenciamento",
+      "intro": "Apoiamos a indústria no gerenciamento de ferramentas para reduzir custos, aumentar a produtividade e dar mais previsibilidade à operação.",
       "role": "Gerenciamento",
       "roleText": "Controla o ciclo da ferramenta na fábrica do cliente, da compra ao descarte, para aumentar a vida útil e reduzir custos.",
       "modules": {
@@ -134,19 +135,26 @@
       "toolservices": ["Analisar", "Orientar", "Otimizar"],
       "m3code": ["Assessment", "Estratégia", "Desenvolvimento", "Acompanhamento"]
     },
-    "thanks": "Obrigado pela visita",
+    "summary": {
+      "title": "Três empresas. Três competências. Um único objetivo.",
+      "toolservices": {"action": "Gerenciar", "text": "Otimizar processos e recursos."},
+      "tsmtools": {"action": "Fabricar", "text": "Elevar a performance da usinagem."},
+      "m3code": {"action": "Digitalizar", "text": "Transformar dados em decisões."},
+      "goal": "Aumentar a competitividade da sua indústria."
+    },
+    "thanks": "Obrigado por acompanhar nossa apresentação.",
     "thanksText": "Foi um prazer receber você. Se quiser conversar sobre ferramentas, gestão ou software, fale com a gente.",
     "phone": "Telefone",
     "address": "Endereço"
   },
   "closing": {
-    "communion": "Mais do que fornecedores, queremos fazer parte da sua história. Cada ferramenta afiada, cada sistema entregue e cada processo melhorado nasce de uma conversa franca com quem faz a indústria andar. Obrigado por caminhar conosco.",
-    "quote": "Aquilo que temos de aprender a fazer, aprendemos fazendo.",
-    "author": "Aristóteles",
-    "quote2": "Nada é permanente, exceto a mudança.",
-    "author2": "Heráclito",
-    "quote3": "Nós somos o que fazemos repetidamente; a excelência não é um feito, é um hábito.",
-    "author3": "Will Durant, sobre Aristóteles"
+    "strengths": "Competências que se complementam.",
+    "results": "Resultados que se potencializam.",
+    "lines": [
+      "A gestão de ferramentas melhora a eficiência da operação.",
+      "A engenharia de ferramentas eleva o desempenho da usinagem.",
+      "A inteligência digital transforma dados em decisões."
+    ]
   },
   "detail": {
     "bandTitle": "Empresas que confiam no grupo",
@@ -155,13 +163,13 @@
     "partnersTitle": "Clientes e parceiros",
     "more": "e muitas outras",
     "m3code": {
-      "lead": "Sistemas sob medida para a indústria: automatizamos tarefas repetitivas e damos controle e rastreabilidade a toda a operação."
+      "headline": "Muito além de um ERP. Inteligência aplicada à gestão industrial.", "lead": "Desenvolvemos soluções digitais, sistemas de gestão industrial e ERP com Inteligência Artificial, conectando processos, pessoas e informações para proporcionar maior controle, eficiência e agilidade na tomada de decisões."
     },
     "tsmtools": {
-      "lead": "Projetamos, fabricamos e recondicionamos ferramentas de usinagem, com mais de 25 anos de experiência no mercado."
+      "headline": "Engenharia de ferramentas. Precisão que gera produtividade.", "lead": "Desenvolvimento, fabricação e recondicionamento de ferramentas de corte de alta performance, combinando tecnologia CNC, engenharia de aplicação e excelência metrológica para atender aos mais exigentes processos de usinagem."
     },
     "toolservices": {
-      "lead": "Gerenciamos o ciclo de vida das ferramentas, do pedido ao descarte, para reduzir custos e prolongar a vida útil."
+      "headline": "Transformamos a gestão de ferramentas em resultados financeiros.", "lead": "Soluções integradas de gerenciamento in-plant, logística, presetting e engenharia de aplicação, com foco na redução do custo por peça, na eficiência operacional e na disponibilidade produtiva."
     }
   }
 }

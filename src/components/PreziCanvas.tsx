@@ -32,15 +32,20 @@ const NAV_H = TOTEM ? 200 : 120; // altura reservada para a barra de navegação
 const MAX_K = 60; // as telas aninhadas ficam pequenas no mundo, então o zoom máximo é alto
 const IDLE_MS = 90_000; // volta ao início após 90 s sem toque
 const AUTO_ADVANCE_MS = 10_000;
+const AUTO_MODULE_MS = 7_000;
 const AUTO_MAP_MS = 5_000;
 const DOUBLE_TAP_MS = 350;
 const TAP_RADIUS = 48;
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
+function fitScale(w: number, h: number, vp: Vp): number {
+  return Math.min(vp.w / w, Math.max(1, vp.h - NAV_H) / h);
+}
+
 function fit(id: string, vp: Vp): Cam {
   const r = RECT[id];
-  const k = Math.min(vp.w / r.w, (vp.h - NAV_H) / r.h) * 0.94;
+  const k = fitScale(r.w, r.h, vp) * 0.94;
   return { k, x: r.cx, y: r.cy + NAV_H / 2 / k };
 }
 
@@ -102,7 +107,6 @@ function Canvas() {
   const flyTo = useCallback(
     (id: string, fromAutoplay = false) => {
       autoplayMap.current = id === "map" && fromAutoplay;
-      recordActivity();
       lastTap.current = null;
       if (id !== "map") lastNode.current = id;
       timers.current.forEach(clearTimeout);
@@ -114,6 +118,7 @@ function Canvas() {
         vp.w * 0.8;
       lockRef.current = true;
       curRef.current = id;
+      recordActivity();
       setCurrent(id);
       if (!far) {
         setDur(1100);
@@ -168,7 +173,12 @@ function Canvas() {
     const restart = () => {
       clearTimeout(timer);
       if (!document.hidden && pressed.size === 0) {
-        timer = setTimeout(advance, autoplayMap.current ? AUTO_MAP_MS : AUTO_ADVANCE_MS);
+        const delay = autoplayMap.current
+          ? AUTO_MAP_MS
+          : BY_ID[curRef.current]?.kind === "module"
+            ? AUTO_MODULE_MS
+            : AUTO_ADVANCE_MS;
+        timer = setTimeout(advance, delay);
       }
     };
     const down = (event: globalThis.PointerEvent) => {
@@ -528,7 +538,8 @@ function NodeView({
   const kids = CHILDREN[id] ?? [];
   const root = !n.parent;
   const box = n.box;
-  const p = root ? 1 : clamp((cam.k * r.w) / vp.w - 0.3, 0, 0.25) / 0.25;
+  // Compara com o zoom que enquadra a tela, inclusive quando a altura limita o zoom.
+  const p = root ? 1 : clamp(cam.k / fitScale(r.w, r.h, vp) - 0.3, 0, 0.25) / 0.25;
   const outer = root
     ? { left: r.left, top: r.top, width: SLIDE.w, height: SLIDE.h }
     : {

@@ -77,22 +77,24 @@ function SlideWatermark() {
 /* Miniatura que aparece no slide do pai enquanto o filho está distante. */
 export function CardFace({ node }: { node: NodeInfo }) {
   const t = useTranslations("companies");
+  const summary = useTranslations("overview.summary");
   if (node.kind === "company") {
     const company = node.company!;
     return (
       <>
         <Logo c={company} />
         <strong>{t(`${company}.name`)}</strong>
-        <span>{t(`${company}.tagline`)}</span>
+        <div className="company-card-description">
+          <p>{t(`${company}.cardLabel`)}</p>
+          <p>{summary(`${company}.text`)}</p>
+        </div>
       </>
     );
   }
   if (node.kind === "service") {
     return (
       <>
-        <div className="wc-ico">
-          <Art kind={ICON[node.company!]} strokeWidth={3.5} />
-        </div>
+        <Logo c={node.company!} />
         <div className="wc-text">
           <strong>{t(`${node.company}.role`)}</strong>
           <span>{t(`${node.company}.roleText`)}</span>
@@ -141,6 +143,7 @@ function About() {
       <div className="stripe" />
       <div className="about-copy">
         <h2 className="title">{t("title")}</h2>
+        <p className="about-headline">{t("headline")}</p>
         <p className="lead">{t("lead")}</p>
         <p className="sectors">{t("sectors")}</p>
       </div>
@@ -169,7 +172,6 @@ function Company({ node }: { node: NodeInfo }) {
         <Logo c={c} />
         <h2 className="title">{t(`${c}.tagline`)}</h2>
         <p className="lead">{t(`${c}.intro`)}</p>
-        <p className="highlight">{t(`${c}.highlight`)}</p>
       </div>
       <p className="pick modules-hint">{u("modules")}</p>
       <div className="foot">
@@ -258,7 +260,7 @@ function Service({ node }: { node: NodeInfo }) {
           </div>
           <Logo c={c} />
         </div>
-        <h2 className="title">{co(`${c}.role`)}</h2>
+        <h2 className="title">{t(`${c}.headline`)}</h2>
         <p className="lead">{t(`${c}.lead`)}</p>
         <h3 className="sub">{t("doTitle")}</h3>
         <ul>
@@ -325,12 +327,27 @@ function Social() {
 function Overview() {
   const t = useTranslations("overview");
   const x = useTranslations("closing");
+  const companies = useTranslations("companies");
+  const closingLines = x.raw("lines") as string[];
+  const summaryOrder = ["toolservices", "tsmtools", "m3code"] as const;
   return (
     <div className="slide overview">
       <SlideWatermark />
       <div className="flows">
         <h2 className="title">{t("title")}</h2>
-        <p className="lead">{t("processes")}</p>
+        <section className="overview-summary">
+          <h3>{t("summary.title")}</h3>
+          <dl>
+            {summaryOrder.map((id) => (
+              <div key={id} style={{ ["--c" as string]: COMPANY[id].color }}>
+                <dt>{companies(`${id}.name`)} | {t(`summary.${id}.action`)}</dt>
+                <dd>{t(`summary.${id}.text`)}</dd>
+              </div>
+            ))}
+          </dl>
+          <p>{t("summary.goal")}</p>
+        </section>
+        <h3 className="process-heading">{t("processes")}</h3>
         {COMPANY_IDS.map((id) => {
           const steps = t.raw(`flows.${id}`) as string[];
           return (
@@ -354,16 +371,13 @@ function Overview() {
       </div>
       <aside className="thanks">
         <h2 className="title">{t("thanks")}</h2>
-        <p className="lead">{x("communion")}</p>
-        <blockquote className="quote">
-          “{x("quote")}”<cite>{x("author")}</cite>
-        </blockquote>
-        <blockquote className="quote">
-          “{x("quote2")}”<cite>{x("author2")}</cite>
-        </blockquote>
-        <blockquote className="quote">
-          “{x("quote3")}”<cite>{x("author3")}</cite>
-        </blockquote>
+        <p className="closing-message">
+          <span>{x("strengths")}</span>
+          <span>{x("results")}</span>
+        </p>
+        <ul className="closing-lines">
+          {closingLines.map((line) => <li key={line}>{line}</li>)}
+        </ul>
       </aside>
     </div>
   );
