@@ -21,9 +21,9 @@
     "pick": "Toque em uma empresa para conhecer",
     "stats": [
       { "value": "+25", "label": "anos de experiência em ferramentas para usinagem" },
-      { "value": "3", "label": "empresas que se complementam" },
+      { "value": "+150", "label": "clientes atendidos pelo grupo Tool Services" },
       { "value": "ISO 9001", "label": "certificação de qualidade da TSM Tools" },
-      { "value": "30%", "label": "menos consumo de ferramentas, segundo a Tool Services" }
+      { "value": "30%", "label": "menos consumo de ferramentas, com gerenciamento digital" }
     ]
   },
   "companies": {

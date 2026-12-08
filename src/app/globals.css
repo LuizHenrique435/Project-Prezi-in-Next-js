@@ -560,6 +560,16 @@ button {
   inset: 0;
   background: linear-gradient(0deg, var(--bg), transparent 70%);
 }
+.company:is([data-company="tsmtools"], [data-company="toolservices"]) .hero {
+  background-position: center 40%;
+  opacity: 1;
+}
+.company[data-company="tsmtools"] .hero {
+  background-position: center 12%;
+}
+.company:is([data-company="tsmtools"], [data-company="toolservices"]) .hero::after {
+  background: linear-gradient(to top, var(--bg), transparent 35%);
+}
 .company-copy {
   position: absolute;
   left: 120px;

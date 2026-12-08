@@ -166,7 +166,7 @@ function Company({ node }: { node: NodeInfo }) {
   const t = useTranslations("companies");
   const u = useTranslations("ui");
   return (
-    <div className="slide company">
+    <div className="slide company" data-company={c}>
       <Photo srcs={[hd(c, "hero"), d.hero]} className="hero" />
       <div className="company-copy">
         <Logo c={c} />
