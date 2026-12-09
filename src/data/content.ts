@@ -1,7 +1,7 @@
 // Dados que não dependem de idioma: cores, imagens, links e posição de cada tela.
 // Os textos ficam em messages/pt-BR.json, messages/en.json e messages/extra.*.json.
 
-export const COMPANY_IDS = ["m3code", "tsmtools", "toolservices"] as const;
+export const COMPANY_IDS = ["toolservices", "tsmtools", "m3code"] as const;
 export type CompanyId = (typeof COMPANY_IDS)[number];
 
 export const COMPANY: Record<
@@ -184,8 +184,6 @@ const ABOUT_BOXES = TOTEM
       { x: 700, y: 690, w: 520 },
       { x: 1280, y: 690, w: 520 },
     ];
-// Ordem em "O que fazemos": peças, gerenciamento, software.
-const WHAT_ORDER: CompanyId[] = ["tsmtools", "toolservices", "m3code"];
 const WHAT_BOXES = TOTEM
   ? [
       { x: 70, y: 1010, w: 300 },
@@ -255,7 +253,7 @@ export const NODES: NodeInfo[] = [
     ),
   ),
   // Telas "O que fazemos + clientes e parceiros", dentro de "what".
-  ...WHAT_ORDER.map(
+  ...COMPANY_IDS.map(
     (c, i): NodeInfo => ({
       id: `what.${c}`,
       kind: "service",
@@ -344,7 +342,7 @@ export const PATH = [
     ...COMPANY[c].modules.map((m) => `${c}.${m.id}`),
   ]),
   "what",
-  ...WHAT_ORDER.map((c) => `what.${c}`),
+  ...COMPANY_IDS.map((c) => `what.${c}`),
   "social",
   "overview",
 ];

@@ -330,7 +330,6 @@ function Overview() {
   const x = useTranslations("closing");
   const companies = useTranslations("companies");
   const closingLines = x.raw("lines") as string[];
-  const summaryOrder = ["toolservices", "tsmtools", "m3code"] as const;
   return (
     <div className="slide overview">
       <SlideWatermark />
@@ -339,7 +338,7 @@ function Overview() {
         <section className="overview-summary">
           <h3>{t("summary.title")}</h3>
           <dl>
-            {summaryOrder.map((id) => (
+            {COMPANY_IDS.map((id) => (
               <div key={id} style={{ ["--c" as string]: COMPANY[id].color }}>
                 <dt>{companies(`${id}.name`)} | {t(`summary.${id}.action`)}</dt>
                 <dd>{t(`summary.${id}.text`)}</dd>
