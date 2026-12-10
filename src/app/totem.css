@@ -1,6 +1,11 @@
 /* Modo totem de chão: tela em pé 1080x1920.
    O PreziCanvas marca data-totem no <html> quando o modo está ativo. */
 
+html[data-totem] {
+  --slide-inset: 56px;
+  --slide-content-width: calc(1080px - 2 * var(--slide-inset));
+}
+
 html[data-totem] .inner,
 html[data-totem] .slide {
   width: 1080px;
@@ -21,9 +26,9 @@ html[data-totem] .wphoto {
   clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
 }
 html[data-totem] .wcopy {
-  left: 70px;
+  left: var(--slide-inset);
   top: 910px;
-  width: 940px;
+  width: var(--slide-content-width);
 }
 html[data-totem] .welcome .display {
   font-size: 130px;
@@ -41,9 +46,9 @@ html[data-totem] .welcome-start {
   font-size: 38px;
 }
 html[data-totem] .hint {
-  left: 70px;
+  left: var(--slide-inset);
   bottom: 100px;
-  width: 940px;
+  width: var(--slide-content-width);
 }
 
 /* ---------- quem somos ---------- */
@@ -56,9 +61,9 @@ html[data-totem] .about .stripe {
   clip-path: polygon(48% 0, 100% 0, 100% 100%, 72% 100%);
 }
 html[data-totem] .about-copy {
-  left: 70px;
+  left: var(--slide-inset);
   top: 90px;
-  width: 940px;
+  width: var(--slide-content-width);
 }
 html[data-totem] .about .title {
   font-size: 96px;
@@ -68,23 +73,23 @@ html[data-totem] .about-headline {
 }
 html[data-totem] .about .lead {
   font-size: 30px;
-  max-width: 940px;
+  max-width: var(--slide-content-width);
 }
 html[data-totem] .sectors {
   font-size: 26px;
-  max-width: 940px;
+  max-width: var(--slide-content-width);
 }
 html[data-totem] .stats {
-  left: 70px;
+  left: var(--slide-inset);
   top: 620px;
-  width: 940px;
+  width: var(--slide-content-width);
   gap: 36px 30px;
 }
 html[data-totem] .stats b {
   font-size: 80px;
 }
 html[data-totem] .about .pick {
-  left: 70px;
+  left: var(--slide-inset);
   top: 1170px;
 }
 
@@ -135,9 +140,9 @@ html[data-totem] .company .hero {
   clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
 }
 html[data-totem] .company-copy {
-  left: 70px;
+  left: var(--slide-inset);
   top: 420px;
-  width: 940px;
+  width: var(--slide-content-width);
 }
 html[data-totem] .company .title {
   font-size: 70px;
@@ -146,35 +151,35 @@ html[data-totem] .company .lead {
   font-size: 28px;
 }
 html[data-totem] .modules-hint {
-  left: 70px;
+  left: var(--slide-inset);
   top: 1190px;
   font-size: 26px;
 }
 html[data-totem] .foot {
-  left: 70px;
+  left: var(--slide-inset);
   bottom: 70px;
 }
 html[data-totem] .back {
-  left: 70px;
+  left: var(--slide-inset);
   bottom: 70px;
 }
 
 /* ---------- módulo ---------- */
 html[data-totem] .frame {
-  left: 70px;
+  left: var(--slide-inset);
   top: 90px;
-  width: 940px;
+  width: var(--slide-content-width);
   height: 560px;
 }
 html[data-totem] .ruler {
-  left: 70px;
+  left: var(--slide-inset);
   top: 672px;
-  width: 940px;
+  width: var(--slide-content-width);
 }
 html[data-totem] .module-copy {
-  left: 70px;
+  left: var(--slide-inset);
   top: 730px;
-  width: 940px;
+  width: var(--slide-content-width);
 }
 html[data-totem] .module .title {
   font-size: 68px;
@@ -183,36 +188,36 @@ html[data-totem] .module .lead {
   font-size: 28px;
 }
 html[data-totem] .module .back {
-  left: 70px;
+  left: var(--slide-inset);
 }
 
 /* ---------- o que fazemos + detalhe de cada empresa ---------- */
 html[data-totem] .what .title,
 html[data-totem] .social .title {
-  left: 70px;
+  left: var(--slide-inset);
   top: 90px;
   font-size: 96px;
 }
 html[data-totem] .what .lead,
 html[data-totem] .social .lead {
-  left: 70px;
+  left: var(--slide-inset);
   top: 215px;
-  max-width: 940px;
+  max-width: var(--slide-content-width);
   font-size: 28px;
 }
 html[data-totem] .band {
-  left: 70px;
-  right: 70px;
+  left: var(--slide-inset);
+  right: var(--slide-inset);
   top: 430px;
 }
 html[data-totem] .wpick {
-  left: 70px;
+  left: var(--slide-inset);
   top: 950px;
 }
 html[data-totem] .service-copy {
-  left: 70px;
+  left: var(--slide-inset);
   top: 90px;
-  width: 940px;
+  width: var(--slide-content-width);
 }
 html[data-totem] .service .title {
   font-size: 70px;
@@ -221,8 +226,8 @@ html[data-totem] .service .lead {
   font-size: 28px;
 }
 html[data-totem] .service-partners {
-  left: 70px;
-  right: 70px;
+  left: var(--slide-inset);
+  right: var(--slide-inset);
   top: 860px;
 }
 html[data-totem] .chips.big .chip {
@@ -232,8 +237,8 @@ html[data-totem] .chips.big .chip {
 
 /* ---------- redes sociais ---------- */
 html[data-totem] .cols {
-  left: 70px;
-  right: 70px;
+  left: var(--slide-inset);
+  right: var(--slide-inset);
   top: 400px;
   bottom: auto;
   grid-template-columns: 1fr;
@@ -246,9 +251,9 @@ html[data-totem] .scol {
 
 /* ---------- visão geral ---------- */
 html[data-totem] .flows {
-  left: 70px;
+  left: var(--slide-inset);
   top: 70px;
-  width: 940px;
+  width: var(--slide-content-width);
 }
 html[data-totem] .flows .title {
   font-size: 84px;
@@ -275,7 +280,7 @@ html[data-totem] .thanks {
   bottom: 0;
   width: auto;
   height: 560px;
-  padding: 48px 70px;
+  padding: 48px var(--slide-inset);
 }
 html[data-totem] .thanks .title {
   font-size: 62px;

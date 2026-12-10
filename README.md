@@ -7,7 +7,7 @@ Apresentação interativa do **Grupo Tool Services** (M3 Code, TSM Tools e Tool 
 - **Canvas com zoom e voo de câmera:** cada tela é um slide 1920x1080; telas filhas ficam dentro do slide do pai e aparecem quando a câmera se aproxima.
 - **Sequência única de navegação:** setas do teclado, roda do mouse e botões ‹ › percorrem todas as telas na mesma ordem. Ao clicar em algo específico, o próximo passo continua a partir dali.
 - **Tema claro e escuro** e **idioma PT-BR / EN**, com transição animada. A escolha fica salva no navegador.
-- **Modo totem:** avança a cada 10 segundos. Nos módulos de detalhes das empresas em Quem somos, o intervalo é de 7 segundos. Depois de Visão geral, exibe o Mapa por 5 segundos e volta ao Início. A interação manual reinicia o intervalo.
+- **Modo totem:** avança a cada 5 segundos, inclusive nos detalhes das empresas. Depois de Visão geral, exibe o Mapa por 5 segundos e volta ao Início. A interação manual reinicia o intervalo.
 - **Tela "Mapa":** visão geral de todas as telas, com os logos das empresas ao fundo.
 - **O que fazemos:** cada empresa tem uma tela com seus serviços e a lista de clientes e parceiros.
 - **QR Codes** para os sites e redes sociais de cada empresa.
@@ -106,7 +106,7 @@ Arquivos esperados em `public/img`:
 
 ## Ajustes úteis
 
-- Intervalos de avanço do totem: `AUTO_ADVANCE_MS` nas telas em geral, `AUTO_MODULE_MS` nos detalhes das empresas e `AUTO_MAP_MS` no mapa ao fim do ciclo, em `PreziCanvas.tsx`.
+- Intervalos de avanço do totem, em `PreziCanvas.tsx`: `AUTO_ADVANCE_MS` nas telas em geral, `AUTO_MODULE_MS` nos detalhes das empresas e `AUTO_MAP_MS` no Mapa ao fim do ciclo.
 - Posição dos logos no Mapa: lista `DECOR` em `src/data/decor.ts`.
 - Desenhos do fundo: componente `Doodles` em `PreziCanvas.tsx`; cor na variável `--doodle` do CSS.
 
