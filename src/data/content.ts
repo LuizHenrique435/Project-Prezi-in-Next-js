@@ -209,27 +209,28 @@ const MODULE_BOXES = TOTEM
       { x: 1360, y: 606, w: 420 },
     ];
 
+// No totem, as telas raiz formam um mapa vertical com uma faixa livre para os logos.
 export const NODES: NodeInfo[] = [
   { id: "home", kind: "home", at: { cx: 0, cy: 0 } },
   {
     id: "about",
     kind: "about",
-    at: TOTEM ? { cx: 1900, cy: 100 } : { cx: 2700, cy: 250 },
+    at: TOTEM ? { cx: -1240, cy: 2050 } : { cx: 2700, cy: 250 },
   },
   {
     id: "what",
     kind: "what",
-    at: TOTEM ? { cx: 1700, cy: 2350 } : { cx: 2300, cy: 2150 },
+    at: TOTEM ? { cx: 1240, cy: 2050 } : { cx: 2300, cy: 2150 },
   },
   {
     id: "social",
     kind: "social",
-    at: TOTEM ? { cx: -300, cy: 2500 } : { cx: -300, cy: 2250 },
+    at: TOTEM ? { cx: -1240, cy: 4450 } : { cx: -300, cy: 2250 },
   },
   {
     id: "overview",
     kind: "overview",
-    at: TOTEM ? { cx: -2300, cy: 1200 } : { cx: -2700, cy: 1150 },
+    at: TOTEM ? { cx: 1240, cy: 4450 } : { cx: -2700, cy: 1150 },
   },
   ...COMPANY_IDS.map(
     (c, i): NodeInfo => ({
@@ -312,10 +313,11 @@ NODES.forEach((n) => calc(n.id));
 // "Mapa": enquadra todas as telas raiz.
 {
   const roots = NODES.filter((n) => !n.parent).map((n) => RECT[n.id]);
-  const l = Math.min(...roots.map((r) => r.left)) - 200;
-  const t = Math.min(...roots.map((r) => r.top)) - 200;
-  const rt = Math.max(...roots.map((r) => r.left + r.w)) + 200;
-  const b = Math.max(...roots.map((r) => r.top + r.h)) + 200;
+  const padding = TOTEM ? 32 : 200;
+  const l = Math.min(...roots.map((r) => r.left)) - padding;
+  const t = Math.min(...roots.map((r) => r.top)) - padding;
+  const rt = Math.max(...roots.map((r) => r.left + r.w)) + padding;
+  const b = Math.max(...roots.map((r) => r.top + r.h)) + padding;
   RECT.map = {
     cx: (l + rt) / 2,
     cy: (t + b) / 2,

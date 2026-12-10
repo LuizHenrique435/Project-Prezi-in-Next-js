@@ -28,24 +28,28 @@ import { CardFace, Slide } from "./Slides";
 type Cam = { x: number; y: number; k: number }; // (x,y) = ponto do mundo no centro da tela
 type Vp = { w: number; h: number };
 
-const NAV_H = TOTEM ? 200 : 120; // altura reservada para a barra de navegação
+const NAV_H = TOTEM ? 0 : 120; // altura reservada para a barra de navegação
+const TOTEM_MAX_CROP = 64; // limite de corte vertical em cada borda do slide
 const MAX_K = 60; // as telas aninhadas ficam pequenas no mundo, então o zoom máximo é alto
 const IDLE_MS = 90_000; // volta ao início após 90 s sem toque
 const AUTO_ADVANCE_MS = 5_000;
 const AUTO_MODULE_MS = 5_000;
 const AUTO_MAP_MS = 5_000;
 const DOUBLE_TAP_MS = 350;
+const KEY_SEQUENCE_MS = 1_000;
 const TAP_RADIUS = 48;
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
-function fitScale(w: number, h: number, vp: Vp): number {
-  return Math.min(vp.w / w, Math.max(1, vp.h - NAV_H) / h);
+function fitScale(w: number, h: number, vp: Vp, fillWidth = false): number {
+  const visibleHeight = fillWidth ? h * (1 - (2 * TOTEM_MAX_CROP) / SLIDE.h) : h;
+  return Math.min(vp.w / w, Math.max(1, vp.h - NAV_H) / visibleHeight);
 }
 
 function fit(id: string, vp: Vp): Cam {
   const r = RECT[id];
-  const k = fitScale(r.w, r.h, vp) * 0.94;
+  const fillWidth = TOTEM && id !== "map";
+  const k = fitScale(r.w, r.h, vp, fillWidth) * (TOTEM ? 1 : 0.94);
   return { k, x: r.cx, y: r.cy + NAV_H / 2 / k };
 }
 
@@ -56,11 +60,29 @@ function zoomAt(c: Cam, sx: number, sy: number, vp: Vp, k2: number): Cam {
   return { k, x: wx - (sx - vp.w / 2) / k, y: wy - (sy - vp.h / 2) / k };
 }
 
+function switchMode() {
+  const mode = TOTEM ? "normal" : "totem";
+  const url = new URL(location.href);
+  if (url.searchParams.has("modo")) {
+    url.searchParams.set("modo", mode);
+    location.replace(url);
+    return;
+  }
+  try {
+    localStorage.setItem("mode", mode);
+  } catch {
+    url.searchParams.set("modo", mode);
+    location.replace(url);
+    return;
+  }
+  location.reload();
+}
+
 function Canvas() {
   const u = useTranslations("ui");
   const { locale, theme, toggleLocale, toggleTheme } = useApp();
 
-  const [vp, setVp] = useState<Vp>({ w: 1920, h: 1080 });
+  const [vp, setVp] = useState<Vp>(() => ({ w: window.innerWidth, h: window.innerHeight }));
   const [cam, setCam] = useState<Cam>({ x: 0, y: 0, k: 1 });
   const [dur, setDur] = useState(0); // duração da transição em ms (0 = sem animação)
   const [current, setCurrent] = useState("home");
@@ -243,17 +265,48 @@ function Canvas() {
     };
   }, [recordActivity, vp]);
 
-  /* ---------- teclado: setas / PageUp / PageDown andam na sequência, Home e End vão às pontas ---------- */
+  /* ---------- teclado: navegação e atalhos iniciados por G ---------- */
   useEffect(() => {
+    let shortcutUntil = 0;
+    const shortcuts = new Map<string, () => void>([
+      ["t", toggleTheme],
+      ["l", toggleLocale],
+      ["m", switchMode],
+    ]);
+
     const onKey = (e: KeyboardEvent) => {
-      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      const target = e.target;
+      if (
+        e.altKey || e.ctrlKey || e.metaKey || e.isComposing || e.defaultPrevented ||
+        (target instanceof HTMLElement &&
+          (target.isContentEditable || target.matches("input, textarea, select")))
+      ) {
+        shortcutUntil = 0;
+        return;
+      }
+
+      const now = Date.now();
+      if (!e.repeat) {
+        const key = e.key.toLowerCase();
+        if (key === "g") {
+          shortcutUntil = now + KEY_SEQUENCE_MS;
+          return;
+        }
+        const action = now <= shortcutUntil ? shortcuts.get(key) : undefined;
+        shortcutUntil = 0;
+        if (action) {
+          e.preventDefault();
+          action();
+          return;
+        }
+      }
+
       const fwd =
         e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === "PageDown";
       const back =
         e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "PageUp";
       if (!fwd && !back && e.key !== "Home" && e.key !== "End") return;
       e.preventDefault();
-      const now = Date.now();
       if (now - lastKey.current < 350) return;
       lastKey.current = now;
       if (e.key === "Home") flyRef.current(PATH[0]);
@@ -262,7 +315,7 @@ function Canvas() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [step]);
+  }, [step, toggleLocale, toggleTheme]);
 
   /* ---------- roda do mouse: muda de tela. Ctrl + roda (ou pinça no trackpad) dá zoom livre ---------- */
   const wheelRef = useRef<(e: WheelEvent) => void>(() => {});
@@ -376,34 +429,14 @@ function Canvas() {
   };
 
   /* ---------- render ---------- */
-  // Troca de modo: grava a escolha e recarrega. No totem exige segurar o botão por 1,2 s (evita toque acidental do público).
-  const holdRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const switchMode = () => {
-    const mode = TOTEM ? "normal" : "totem";
-    const url = new URL(location.href);
-    if (url.searchParams.has("modo")) {
-      url.searchParams.set("modo", mode);
-      location.replace(url);
-      return;
-    }
-    try {
-      localStorage.setItem("mode", mode);
-    } catch {
-      url.searchParams.set("modo", mode);
-      location.replace(url);
-      return;
-    }
-    location.reload();
-  };
-  const modeLabel =
-    locale === "pt-BR"
-      ? TOTEM
-        ? "Modo normal (segure)"
-        : "Modo totem"
-      : TOTEM
-        ? "Normal mode (hold)"
-        : "Totem mode";
+  // Permite sair do totem durante a prévia em uma janela horizontal.
+  const showModeToggle = !TOTEM || vp.w >= vp.h;
+  const modeLabel = TOTEM
+    ? (locale === "pt-BR" ? "Modo normal" : "Normal mode")
+    : (locale === "pt-BR" ? "Modo totem" : "Totem mode");
   const grid = clamp(160 * cam.k, 40, 400);
+  const totemScale = fitScale(SLIDE.w, SLIDE.h, vp, TOTEM);
+  const totemCrop = Math.max(0, (SLIDE.h - vp.h / totemScale) / 2);
   const active = current === "map" ? "" : rootOf(current);
   const stop = (e: PointerEvent) => e.stopPropagation();
 
@@ -419,6 +452,7 @@ function Canvas() {
       onPointerCancel={(e) => onUp(e, true)}
       onLostPointerCapture={(e) => onUp(e, true)}
       style={{
+        ["--totem-crop" as string]: TOTEM ? String(totemCrop) + "px" : undefined,
         backgroundSize: `${grid}px ${grid}px`,
         backgroundPosition: `${vp.w / 2 - cam.x * cam.k}px ${vp.h / 2 - cam.y * cam.k}px`,
       }}
@@ -457,27 +491,17 @@ function Canvas() {
         >
           {theme === "dark" ? "☀" : "☾"}
         </button>
-        <button
-          aria-label={modeLabel}
-          title={modeLabel}
-          onClick={TOTEM ? undefined : switchMode}
-          onPointerDown={
-            TOTEM
-              ? () => (holdRef.current = setTimeout(switchMode, 1200))
-              : undefined
-          }
-          onPointerUp={() => clearTimeout(holdRef.current)}
-          onPointerCancel={() => clearTimeout(holdRef.current)}
-          onPointerLeave={() => clearTimeout(holdRef.current)}
-        >
-          <svg viewBox="0 0 24 24" aria-hidden>
-            {TOTEM ? (
-              <rect x="2" y="6" width="20" height="12" rx="2" />
-            ) : (
-              <rect x="7" y="2" width="10" height="20" rx="2" />
-            )}
-          </svg>
-        </button>
+        {showModeToggle && (
+          <button aria-label={modeLabel} title={modeLabel} onClick={switchMode}>
+            <svg viewBox="0 0 24 24" aria-hidden>
+              {TOTEM ? (
+                <rect x="2" y="6" width="20" height="12" rx="2" />
+              ) : (
+                <rect x="7" y="2" width="10" height="20" rx="2" />
+              )}
+            </svg>
+          </button>
+        )}
       </div>
 
       <nav className="nav" onPointerDown={stop}>

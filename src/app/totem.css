@@ -16,6 +16,15 @@ html[data-totem] * {
   cursor: none !important;
 } /* esconde o cursor; apague esta regra se for testar com mouse */
 
+/* Os logos decorativos do canvas aparecem no Mapa. */
+html[data-totem] .stage:not([data-map]) .bgl {
+  display: none;
+}
+
+html[data-totem] .slide-watermark {
+  top: max(24px, calc(var(--totem-crop, 0px) + 10px));
+}
+
 /* ---------- recepção ---------- */
 html[data-totem] .wphoto {
   left: 0;
@@ -296,44 +305,26 @@ html[data-totem] .closing-lines li {
   font-size: 23px;
 }
 
-/* ---------- barra de navegação: mais perto da altura da mão, botões grandes ---------- */
+/* ---------- controles do totem ---------- */
 html[data-totem] .nav {
-  bottom: 70px;
-}
-html[data-totem] .nav-sections {
-  display: flex;
-  gap: 2px;
-  min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
-  touch-action: pan-x;
-}
-html[data-totem] .nav button {
-  height: 56px;
-  min-width: 44px;
-  padding: 0 clamp(6px, 2.6vw - 11px, 12px);
-  font-family: var(--font-display), sans-serif;
-  font-weight: 500;
-  font-size: clamp(16px, 2.6vw, 18px);
-}
-html[data-totem] .nav .sep {
-  margin: 0 2px;
-}
-html[data-totem] .nav .arrow {
-  width: 48px;
-  font-family: inherit;
-  font-size: 32px;
-  padding: 0;
+  display: none;
 }
 html[data-totem] .tools {
   top: auto;
-  right: 50%;
-  bottom: 150px;
-  transform: translateX(50%);
+  right: 12px;
+  bottom: 12px;
+  gap: 2px;
+  padding: 3px;
+}
+html[data-totem] .stage[data-map] .tools {
+  top: 12px;
+  bottom: auto;
 }
 html[data-totem] .tools button {
-  width: 56px;
-  height: 56px;
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  font-size: 15px;
 }
 
 /* ---------- botão de modo (totem / normal): vale nos dois modos ---------- */

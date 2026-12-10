@@ -7,7 +7,7 @@ Apresentação interativa do **Grupo Tool Services** (M3 Code, TSM Tools e Tool 
 - **Canvas com zoom e voo de câmera:** cada tela é um slide 1920x1080; telas filhas ficam dentro do slide do pai e aparecem quando a câmera se aproxima.
 - **Sequência única de navegação:** setas do teclado, roda do mouse e botões ‹ › percorrem todas as telas na mesma ordem. Ao clicar em algo específico, o próximo passo continua a partir dali.
 - **Tema claro e escuro** e **idioma PT-BR / EN**, com transição animada. A escolha fica salva no navegador.
-- **Modo totem:** avança a cada 5 segundos, inclusive nos detalhes das empresas. Depois de Visão geral, exibe o Mapa por 5 segundos e volta ao Início. A interação manual reinicia o intervalo.
+- **Modo totem:** avança a cada 5 segundos, inclusive nos detalhes das empresas. Depois de Visão geral, exibe o Mapa por 5 segundos e volta ao Início. A interação manual reinicia o intervalo. No totem, a barra de navegação fica oculta. O botão de troca de modo aparece em janelas horizontais e fica oculto em janelas verticais. Os slides aproveitam a área disponível mantendo a proporção. Para voltar ao modo normal, abra `/?modo=normal`.
 - **Tela "Mapa":** visão geral de todas as telas, com os logos das empresas ao fundo.
 - **O que fazemos:** cada empresa tem uma tela com seus serviços e a lista de clientes e parceiros.
 - **QR Codes** para os sites e redes sociais de cada empresa.
@@ -48,13 +48,18 @@ Depois de publicar, abra o endereço HTTPS da apresentação no Chrome do totem.
 | `→` `↓` `Page Down`                     | Próxima tela da sequência                              |
 | `←` `↑` `Page Up`                       | Tela anterior                                          |
 | `Home` / `End`                          | Primeira / última tela                                 |
+| `G` depois `T` | Alterna o tema |
+| `G` depois `L` | Alterna o idioma |
+| `G` depois `M` | Alterna entre modo normal e totem |
 | Roda do mouse                           | Muda de tela (uma por rolagem)                         |
 | `Ctrl` + roda, ou pinça no trackpad     | Zoom livre                                             |
-| Botões ‹ › da barra                     | Anterior / próxima (voltam ao início ao passar do fim) |
-| Botões da barra (Início, Quem somos...) | Vai direto à seção                                     |
+| Botões ‹ › da barra (modo normal)                     | Anterior / próxima (voltam ao início ao passar do fim) |
+| Botões de seção da barra (modo normal) | Vai direto à seção                                     |
 | Toque ou clique em um card              | Entra naquela tela                                     |
 | Dois toques no lado direito ou esquerdo (totem) | Avança ou volta uma tela                        |
 | Arrastar                                | Move a câmera                                          |
+
+Nos atalhos com `G`, pressione a segunda tecla dentro de 1 segundo.
 
 Ordem da sequência: Início → Quem somos → (cada empresa e seus 4 módulos) → O que fazemos → (detalhe de cada empresa) → Redes sociais → Visão geral.
 
