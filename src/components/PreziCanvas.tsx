@@ -31,9 +31,9 @@ type Vp = { w: number; h: number };
 const NAV_H = TOTEM ? 200 : 120; // altura reservada para a barra de navegação
 const MAX_K = 60; // as telas aninhadas ficam pequenas no mundo, então o zoom máximo é alto
 const IDLE_MS = 90_000; // volta ao início após 90 s sem toque
-const AUTO_ADVANCE_MS = 10_000;
-const AUTO_MODULE_MS = 10_000;
-const AUTO_MAP_MS = 10_000;
+const AUTO_ADVANCE_MS = 5_000;
+const AUTO_MODULE_MS = 5_000;
+const AUTO_MAP_MS = 5_000;
 const DOUBLE_TAP_MS = 350;
 const TAP_RADIUS = 48;
 
